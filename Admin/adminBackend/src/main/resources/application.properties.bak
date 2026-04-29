@@ -1,0 +1,105 @@
+spring.application.name=adminBackend
+# C:\edukify
+# Import global config properties
+# spring.config.import=optional:file:C:/edukify/global-config.properties
+spring.config.import=optional:file:../../global-config.properties
+# Path used by admin API to update global-config.properties (relative to adminBackend working dir by default).
+app.global-config.path=../../global-config.properties
+# Import external config (Linux)
+## Server configuration # Default 8082 if not set in external file
+#server.port=8082
+# Resolve port from global config
+server.port=${ADMIN_BACKEND_PORT}
+file.base.path=C:/edukify/FilesData/
+# Optional fallback (safe)
+server.port=${ADMIN_BACKEND_PORT:8082}    
+server.address=0.0.0.0
+## server.ssl.enabled=true/false (http -> https)  #Default false (http) if not set in external file
+server.ssl.enabled=${ADMIN_SSL_ENABLED:false}  
+## Application-specific
+app.frontend.url=${ADMIN_FRONTEND_URL:http://localhost}
+## Set super admin credential read from global-config.properties
+app.admin.username=${SUPERADMIN_EMAIL:superadmin_email}
+app.admin.password=${SUPERADMIN_PASSWORD:superadmin_password}
+## Debug log to verify external config loading
+logging.level.org.springframework.boot.context.config=DEBUG
+# Database (read from global-config.properties; provide local defaults)
+spring.datasource.url=${ADMIN_DB_URL:jdbc:mysql://localhost:3306/rankwelluser}
+spring.datasource.username=${ADMIN_DB_USERNAME:root}
+spring.datasource.password=${ADMIN_DB_PASSWORD:root}
+spring.application.name=adminBackend
+spring.jpa.hibernate.ddl-auto=update
+spring.jpa.show-sql=true
+spring.output.ansi.enabled=always
+
+
+#spring.web.resources.static-locations=${ORG_COMMON_DATA:file:/opt/EdTechData/CommonData}
+app.commondata.path.img_home=${ORG_COMMON_DATA_IMG_HOME:/opt/EdTechData/CommonData/OrgData/HomePage/images/HomePage_Template_Images}
+app.commondata.path.vid_home=${ORG_COMMON_DATA_VID_HOME:/opt/EdTechData/CommonData/OrgData/HomePage/animations/HomePage_Template_videos}
+app.commondata.path.img_about=${ORG_COMMON_DATA_IMG_ABOUT:/opt/EdTechData/CommonData/OrgData/AboutUs/images/AboutUs_Template_images}
+
+
+
+#Local Configuration
+#spring.datasource.url=jdbc:mysql://localhost:3306/rankwelluser
+#spring.datasource.username=root
+#spring.datasource.password=root
+#Central Database Configuration
+#spring.datasource.url=jdbc:mysql://192.168.1.112:3306/rankwelluser
+#spring.datasource.username=admin
+#spring.datasource.password=StrongPass123
+#Central Database Configuration
+#spring.datasource.url=jdbc:mysql://192.168.1.112:3306/rankwelluser
+#spring.datasource.username=admin
+#spring.datasource.password=StrongPass123
+#for course image upload
+file.upload.notes-dir=upload/Notes/
+file.upload.dir=upload/courseImage/
+file.upload.pdf-dir=upload/topicNotes/
+spring.web.resources.static-locations=file:upload/
+video.upload.path=C:\\videos
+
+#for saving the files in folder nested structure inside Linux VM  
+# rankwell.notes.path=/opt/EdTechData/RankwellData/Notes/
+# rankwell.video.path=/opt/EdTechData/RankwellData/Videos/
+# rankwell.comprehensive.path=/opt/EdTechData/RankwellData/Comprehensive/
+# #for saving the files in folder nested structure
+# rankwell.comprehensive.path=RankwellData/ComprehensiveCourse/
+# rankwell.notes.path=RankwellData/NotesCourse/
+# rankwell.video.path=RankwellData/VideoCourse/
+#rankwell.complete.path=RankwellData/ComprehensiveCourse/
+#rankwell.notes.path=RankwellData/NotesCourse/
+#rankwell.video.path=RankwellData/VideoCourse/
+# JWT secret (load from global-config.properties / env to keep stable across instances)
+# If you run multiple Admin backend instances, they MUST share the same secret.
+jwt.secret=${JWT_SECRET:Ai30rnfiofr329jndsfvioafdjalLFKASDFfkasi392jekdior23fdsfDF}
+#logging.level.org.springframework.security=DEBUG
+spring.servlet.multipart.max-file-size =500MB
+spring.servlet.multipart.max-request-size=1000MB
+#Mail Configuration 
+# Receiver email 
+superadmin.email=sunnyseasec@gmail.com
+# Mail configuration (sender)
+java.net.preferIPv4Stack=true
+spring.mail.host=smtp.gmail.com
+spring.mail.port=465
+spring.mail.username=abhishekseasec@gmail.com
+#we have get this password after two step verification 
+#Choose Mail as app and Other (Custom name)
+#Google will generate a 16-digit app password
+spring.mail.password=schp ttvo wsml pgik
+spring.mail.properties.mail.smtp.auth=true
+spring.mail.properties.mail.smtp.starttls.enable=true
+#remove while push
+ECHO is off.
+#server.ssl.enabled=true
+server.ssl.key-store=classpath:keystore.p12
+server.ssl.key-store-password=${ADMIN_SSL_KEYSTORE_PASSWORD:changeit}
+server.ssl.key-store-type=PKCS12
+server.ssl.key-alias=arankwell
+#for sending the otp through twillio
+twilio.account.sid=ACf58e19b239d40ff422e08d35d257fcba
+twilio.auth.token=d934678c56ccd071f295c011ddde95dc
+twilio.trial.number=+1 956 672 7955
+
+# Git Ignore final testing.. 

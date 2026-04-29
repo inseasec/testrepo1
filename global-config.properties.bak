@@ -1,0 +1,105 @@
+# ADMIN PROJECT SETTINGS  
+# =======================================================================================================================================================================
+###########[ADMIN BACKEND SETTINGS]##############
+# Admin backend server port
+ADMIN_BACKEND_PORT=8114
+
+# Set true only when the admin frontend is served over HTTPS and ADMIN_FRONTEND_URL has no scheme (host:port).
+ADMIN_SSL_ENABLED=true  
+
+# Admin frontend base URL (host:port only; the SPA is at /admin/ e.g. http://host:2014/admin/)
+ADMIN_FRONTEND_URL=vm212.edukify.com:5174
+
+
+###########################[ADMIN DATABASE SETTING]###########################
+# Central DB (for staging/production)-- replace values & comment
+# Admin DB settings
+ADMIN_DB_URL=jdbc:mysql://localhost:3306/eudekify_db_vansh?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+ADMIN_DB_USERNAME=root
+ADMIN_DB_PASSWORD=root
+
+
+# =======================================================================================================================================================================
+
+# SUPER ADMIN CREDENTIAL SETTINGS
+#Super Admin credential will be set if super admin record is not present in the database.
+SUPERADMIN_EMAIL=super@gmail.com
+SUPERADMIN_PASSWORD=super@123
+
+
+# ROOT FOLDER FOR ENV SETTINGS
+#Environment setting will be set if record is not present in the database. (where serevr-ip is random not in use as of now)
+app.env.server-ip=127.0.0.1  
+app.env.server-folder=default-folder
+
+# =======================================================================================================================================================================
+
+# USER PROJECT SETTINGS
+# =======================================================================================================================================================================
+############## [USER BACKEND SETTING]##################
+# User backend server port
+USER_BACKEND_PORT=8014
+
+# Set true only when the user frontend is served over HTTPS and USER_FRONTEND_URL has no scheme (host:port).
+USER_SSL_ENABLED=true
+
+# User frontend base URL (Vite dev: port 2018)
+USER_FRONTEND_URL=vm212.edukify.com:5173
+
+## USER GOOGLE SIGN-IN
+# Google OAuth Web Client ID (Google Identity Services)
+# Example: 1234567890-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.apps.googleusercontent.com
+USER_GOOGLE_CLIENT_ID=854281259004-5mssp2f3kaa2m71cqa3rolmcg43ht7hj.apps.googleusercontent.com
+
+## USER FACEBOOK SIGN-IN
+# Facebook App ID and App Secret (Meta Developer Console)
+# App Secret must be kept private (do not expose in frontend).
+USER_FACEBOOK_APP_ID=965766522673378
+USER_FACEBOOK_APP_SECRET=8fee75d50111eb457628c4a353788d47
+
+## USER GITHUB SIGN-IN
+# GitHub OAuth App Client ID and Client Secret (GitHub Developer Settings)
+# Client Secret must be kept private (do not expose in frontend).
+USER_GITHUB_CLIENT_ID=Ov23liXMnfnLlU6YEYDm
+USER_GITHUB_CLIENT_SECRET=3bdf4507e48d5eeb9258d55648743131944cd3a0
+
+###########################[USER DATABASE SETTING]###########################
+# Central DB (for staging/production)-- replace values & comment
+# User DB settings
+USER_DB_URL=jdbc:mysql://localhost:3306/eudekify_db_vansh?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+USER_DB_USERNAME=root
+USER_DB_PASSWORD=root
+
+# ## USER SMTP (OTP EMAIL)
+# # Use an app-password for Gmail (recommended).
+# USER_MAIL_HOST=smtp.gmail.com
+# USER_MAIL_PORT=587
+# USER_MAIL_USERNAME=arankbooster@gmail.com
+# USER_MAIL_PASSWORD=sthi atug nwvp vjxq
+# USER_MAIL_SMTP_AUTH=true
+# USER_MAIL_SMTP_STARTTLS=true
+
+# ## USER SMS (OTP MOBILE) - Twilio
+# # Enable Twilio to send real SMS OTPs.
+# USER_TWILIO_ENABLED=true
+# USER_TWILIO_ACCOUNT_SID=ACd9311130a98853dc8471fbfd28c051bf
+# USER_TWILIO_AUTH_TOKEN=f60ab236cc6d4dcf7ae62a952a8fed28
+# # Must be a Twilio phone number in E.164 format, e.g. +14155552671
+# USER_TWILIO_FROM_NUMBER=+12184004870
+# # Default country code when users enter a 10-digit mobile number (India example: +91)
+# USER_TWILIO_DEFAULT_COUNTRY_CODE=+91
+
+# =======================================================================================================================================================================
+# Linux: org files are stored as:
+# Local Windows dev: set ORG_MEDIA_UPLOAD_ROOT to a writable folder, e.g. C:/RankwellProject/RankwellCode/Admin/adminBackend
+# ORG_MEDIA_UPLOAD_ROOT=/opt/EdTechData
+
+#Location to store the files in this path. (it is using to set getBaseStoragePath() inside the EnvironmentSettingServiceImpl)
+file.base.path=C:/edukify/FilesData/
+#Location where default images and animation videos are present for every project.. default template's path 
+ORG_COMMON_DATA_IMG_HOME = C:/edukify/FilesData/RankwellData/Default_Template_Image
+ORG_COMMON_DATA_VID_HOME = C:/edukify/FilesData/RankwellData/Default_Template_Animation
+ORG_COMMON_DATA_IMG_ABOUT = C:/edukify/FilesData/RankwellData/Default_Template_Image
+
+
+# Git Ignore final testing..

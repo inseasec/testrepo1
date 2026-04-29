@@ -1,0 +1,82 @@
+spring.application.name=RankwellClient-Backend 
+
+# Import global config properties
+# spring.config.import=optional:file:C:/RankwellProject/RankwellCode/global-config.properties
+
+# Import external config (Linux) // comment added by 211 user
+
+spring.config.import=optional:file:C:/edukify/global-config.properties
+# spring.config.import=optional:file:../../../global-config.properties
+
+
+## Server configuration # Default 8081 if not set in external file
+#server.port=8081
+
+# Resolve port from global config
+server.port=${USER_BACKEND_PORT}
+
+# Optional fallback (safe)
+server.port=${USER_BACKEND_PORT:8080}  
+    
+## server.ssl.enabled=true/false (http -> https)  #Default false (http) if not set in external file
+server.ssl.enabled=${USER_SSL_ENABLED:false}  
+
+## Application-specific
+app.frontend.url=${USER_FRONTEND_URL:http://localhost}
+
+## Debug log to verify external config loading
+logging.level.org.springframework.boot.context.config=DEBUG
+
+# Database (read from global-config.properties; provide local defaults)
+spring.datasource.url=${USER_DB_URL:jdbc:mysql://localhost:3306/rankwelluser}
+spring.datasource.username=${USER_DB_USERNAME:root}
+spring.datasource.password=${USER_DB_PASSWORD:root}
+
+
+
+#local Configuration
+#spring.datasource.url=jdbc:mysql://localhost:3306/rankwelluser
+#spring.datasource.username=root
+#spring.datasource.password=root
+
+#Central Database Configuration
+#spring.datasource.url=jdbc:mysql://192.168.1.112:3306/rankwelluser
+#spring.datasource.username=admin
+#spring.datasource.password=StrongPass!123
+
+
+#server.ssl.enabled=true
+server.ssl.key-store=classpath:keystore.p12
+server.ssl.key-store-password=Seasec@123
+server.ssl.key-store-type=PKCS12
+server.ssl.key-alias=arankwell
+
+ 
+
+#server.ssl.enabled=true
+server.ssl.key-store=classpath:keystore.p12
+server.ssl.key-store-password=Seasec@123
+server.ssl.key-store-type=PKCS12
+server.ssl.key-alias=arankwell
+
+
+# linux path for careers 
+rankwell.career.path=/opt/EdTechData/RankwellData/
+spring.servlet.multipart.enabled=true
+spring.servlet.multipart.max-file-size=200MB
+spring.servlet.multipart.max-request-size=200MB
+
+#for user image upload
+file.upload.dir=upload/userImage
+file.upload.pdf-dir=upload/topicNotes/
+spring.web.resources.static-locations=file:upload/
+jwt.secret=Ai30rnfiofr329jndsfvioafdjalLFKASDFfkasi392jekdior23fdsfDF
+# Hibernate Configuration
+spring.jpa.database-platform=org.hibernate.dialect.MySQLDialect
+
+spring.jpa.hibernate.ddl-auto=update
+spring.jpa.show-sql=true
+server.address=0.0.0.0
+
+
+# Git Ignore final testing.. dm

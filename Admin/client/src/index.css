@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+
+::-webkit-scrollbar {
+    display: none;
+}
+
+/* Auth side preview: animated (scrolling) tagline — same behavior as user Sign In / Sign Up */
+.auth-hero-tagline-outer {
+  width: 100%;
+  max-width: 42rem;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1rem;
+  padding-right: 1rem;
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+
+.auth-hero-tagline-track {
+  display: flex;
+  width: max-content;
+  animation: authHeroTaglineScroll 22s linear infinite;
+  will-change: transform;
+}
+
+.auth-hero-tagline-track:hover {
+  animation-play-state: paused;
+}
+
+.auth-hero-tagline-chunk {
+  flex-shrink: 0;
+  white-space: nowrap;
+  padding-right: 3.5rem;
+}
+
+@keyframes authHeroTaglineScroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .auth-hero-tagline-outer {
+    mask-image: none;
+  }
+
+  .auth-hero-tagline-track {
+    animation: none;
+    display: block;
+    width: 100%;
+    text-align: center;
+  }
+
+  .auth-hero-tagline-chunk {
+    display: inline;
+    white-space: normal;
+    padding-right: 0;
+  }
+
+  .auth-hero-tagline-chunk + .auth-hero-tagline-chunk {
+    display: none;
+  }
+}
